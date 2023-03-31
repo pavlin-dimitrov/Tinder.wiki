@@ -1,10 +1,7 @@
-<div class="toc-wrapper">
-__TOC__
-</div>
-<div class="text-wrapper">
-= Tinder Clone 📱💕 =
+__NOTOC__
+= <p align="center">Tinder Clone 📱💕</p> =
 
-== Description==
+== <p align="center"> Description </p>==
 <p align="center">This is a Tinder cloning project developed using Java and the Spring Boot framework. The project represents the Back End of the application. The development imitates basic functionalities of the Tinder App, including account registration, authentication, profile management, rating other users, and generating filtered lists of friends' accounts.</p>
 
 == 🛠️ Used Technologies>==
