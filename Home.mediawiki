@@ -1,8 +1,7 @@
-{| style="width:96%;"
-|-
-| style="width:18%; vertical-align:top;" |
-__TOC__ <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-| style="width:78%; vertical-align:top;" |
+<div class="toc-wrapper">
+__TOC__
+</div>
+<div class="text-wrapper">
 = Tinder Clone 📱💕 =
 
 == Description==
@@ -247,4 +246,5 @@ The message field is used to display the default error if the check is unsuccess
 == PasswordConstraintValidator ==
 PasswordConstraintValidator is used to validate entered passwords when registering new users.<br> 
 The code implements the ConstraintValidator interface, which is used in conjunction with the '''''@ValidPassword''''' annotation. This validator checks whether the given password complies with certain rules, using the Passay library.
-|}
+</div>
+<div class="clear-float"></div>
