@@ -1,173 +1,250 @@
+{| style="width:100%;"
+|-
+| style="width:20%; vertical-align:top;" |
+__TOC__ <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+| style="width:80%; vertical-align:top;" |
 = Tinder Clone 📱💕 =
 
-== Description ==
-This is a Tinder cloning project developed using Java and the Spring Boot framework. The project represents the Back End of the application. The development imitates basic functionalities of the Tinder App, including account registration, authentication, profile management, rating other users, and generating filtered lists of friends' accounts.
+== Description==
+<p align="center">This is a Tinder cloning project developed using Java and the Spring Boot framework. The project represents the Back End of the application. The development imitates basic functionalities of the Tinder App, including account registration, authentication, profile management, rating other users, and generating filtered lists of friends' accounts.</p>
 
-== 🛠️ Used Technologies ==
-* Java 11
-* Spring Boot
-* Spring Data JPA
-* Spring Security
-* Hibernate
-* H2 in-memory database (for development and testing purposes)
-* MySQL
-* DBeaver (for production)
-* Lombok
-* Passay (for password validation)
-* JSON Web Tokens (JWT)
-* io.jsonwebtoken library (for JWT handling)
-* Swagger (for API documentation)
-* Gradle (for building and dependency management)
-
+== 🛠️ Used Technologies>==
+<pre style="text-align: center; white-space: pre-wrap; font-family: inherit;">
+🚩 Java 11
+🚩 Spring Boot
+🚩 Spring Data JPA
+🚩 Spring Security
+🚩 Hibernate
+🚩 H2 in-memory database (for development and testing purposes)
+🚩 MySQL
+🚩 DBeaver (for production)
+🚩 Lombok
+🚩 Passay (for password validation)
+🚩 JSON Web Tokens (JWT)
+🚩 io.jsonwebtoken library (for JWT handling)
+🚩 Swagger (for API documentation)
+🚩 Gradle (for building and dependency management)
+</pre>
 == 📝 Code ==
 === Application.properties ===
-Application.properties is used to configure various properties of the application.
+<b><i>Application.properties</i></b> is used to configure various properties of the application.
 
 === Entity classes ===
-Entity classes use JPA/Hibernate for interaction with the database. JPA provides a high-level, object-relational mapping (ORM) interface for working with the database. We use the Lombok library to reduce boilerplate code.
+Entity classes use <b><i>JPA/Hibernate</i></b> for interaction with the database.</br> JPA provides a high-level, object-relational mapping (ORM) interface for working with the database. We use the Lombok library to reduce boilerplate code.
 
 === Account class ===
-The Account class implements the UserDetails interface from Spring Security. Spring Security provides authentication and authorization features for the application, and the UserDetails interface defines the methods that Spring Security uses to obtain user data such as username, password, and roles.
+The Account class implements the UserDetails interface from Spring Security.<br> Spring Security provides authentication and authorization features for the application, and the UserDetails interface defines the methods that Spring Security uses to obtain user data such as username, password, and roles.
 
 === DTO objects ===
-In the DTO objects related to the Account, annotations are used to validate the fields. This class uses several enums to represent different attributes of an account.
+In the DTO objects related to the Account, annotations are used to validate the fields. This class uses several enums to represent different attributes of an account.<br><br>
+DTO (Data Transfer Objects) are used to transfer data between different layers of the application, typically between the service and the controller.<br> DTOs encapsulate data, allowing the service to be decoupled from the controller and vice versa, reducing coupling in the system.<br> DTOs help improve the security of the application by reducing the amount of data exposed. They also enhance the application's performance by reducing the amount of data transferred between layers.
 
 === JPA Annotations ===
-The @OneToMany and @ManyToMany JPA annotations define the relationships between different objects. @OneToMany defines a "one-to-many" relationship between the Account object and the VerificationToken object, while @ManyToMany defines a "many-to-many" relationship between the Account object and itself (for creating friend connections). 🔗🔄
+The <b><i>@OneToMany</i></b> and <b><i>@ManyToMany</i></b> JPA annotations define the relationships between different objects.<br> 
+<b><i>@OneToMany</i></b> defines a "one-to-many" relationship between the Account object and the VerificationToken object, while <b><i>@ManyToMany</i></b> defines a "many-to-many" relationship between the Account object and itself (for creating friend connections). 🔗🔄
 
 = 🌍 Location Entity =
 The Location entity is responsible for modeling the locations table in the database and has several fields that represent the different attributes of a given location.
 
 = ⭐ Rating Entity =
-The Rating entity is responsible for modeling the ratings table in the database and has several fields that represent the different attributes of a given rating. This class defines two many-to-one relationships, one for the account field and one for the friend field. FetchType.LAZY is a type of object loading in databases. This loading type means that the data from the database will not be loaded automatically when calling an object that has a connection to another object. Data is loaded only when necessary.
+The Rating entity is responsible for modeling the ratings table in the database and has several fields that represent the different attributes of a given rating.<br> 
+This class defines two many-to-one relationships, one for the account field and one for the friend field.<br> 
+<b><i>FetchType.LAZY</i></b> is a type of object loading in databases. This loading type means that the data from the database will not be loaded automatically when calling an object that has a connection to another object. Data is loaded only when necessary.
 
 = 🔐 Verification Token Entity =
-The Verification token entity models the verification_tokens table in the database. This class defines a many-to-one relationship between the VerificationToken object and the Account object. The @JoinColumn annotation specifies the name of the foreign key column. It uses the java.util.UUID class to generate a unique token. The @NotNull annotation is used to ensure that the fields are not null.
+The Verification token entity models the verification_tokens table in the database.<br> 
+This class defines a many-to-one relationship between the VerificationToken object and the Account object.<br> 
+The <b><i>@JoinColumn</i></b> annotation specifies the name of the foreign key column.<br> 
+It uses the <b><i>java.util.UUID</i></b> class to generate a unique token.<br> 
+The <b><i>@NotNull</i></b> annotation is used to ensure that the fields are not null.
 
 = 👤 AuditorAwareImpl =
-AuditorAwareImpl is used for automatically populating the createdBy and updatedBy fields in the database for objects that extend the Auditable class. We use Spring Security to get the current user. There is one method - getCurrentAuditor(), which returns an Optional of type String, used for the createdBy and updatedBy fields, representing the username of the current user.
+AuditorAwareImpl is used for automatically populating the createdBy and updatedBy fields in the database for objects that extend the Auditable class.<br> 
+We use Spring Security to get the current user.<br> 
+There is one method - <b><i>getCurrentAuditor()</i></b>, which returns an Optional of type String, used for the createdBy and updatedBy fields, representing the username of the current user.
 
 = 📋 Auditable =
-Auditable provides audit information for entities that extend (expand) this class. This class uses the Spring Data JPA feature for automatically populating the fields. The @MappedSuperclass annotation indicates that it is not an object in itself but provides common properties for other object classes that extend (expand) it.
+Auditable provides audit information for entities that extend (expand) this class.<br> 
+This class uses the Spring Data JPA feature for automatically populating the fields.<br>
+The <b><i>@MappedSuperclass</i></b> annotation indicates that it is not an object in itself but provides common properties for other object classes that extend (expand) it.
 
 = 🎧 EntityListeners =
-This class is annotated with @EntityListeners(AuditingEntityListener.class), which means it will be audited by the AuditingEntityListener class.
+This class is annotated with <b><i>@EntityListeners(AuditingEntityListener.class)</i></b>, which means it will be audited by the AuditingEntityListener class.
 
 = ⚙️ Config =
 == AsyncConfig ==
-The AsyncConfig is responsible for configuring asynchronous task execution. The @Configuration annotation indicates that this is a configuration class that can be used to define Spring beans. The @EnableAsync annotation enables Spring's capabilities for asynchronous processing. We use ThreadPoolTaskExecutor for asynchronous task execution, which supports a set of threads for processing incoming tasks.
+The AsyncConfig is responsible for configuring asynchronous task execution.<br> 
+The <b><i>@Configuration</i></b> annotation indicates that this is a configuration class that can be used to define Spring beans.<br> 
+The <b><i>@EnableAsync</i></b> annotation enables Spring's capabilities for asynchronous processing.<br> 
+We use <b><i>ThreadPoolTaskExecutor</i></b> for asynchronous task execution, which supports a set of threads for processing incoming tasks.<br>
 
-The asyncExecutor() method initializes a new instance of ThreadPoolTaskExecutor and configures its properties, such as core pool size, maximum pool size, queue capacity, and thread name prefix.
+The <b><i>asyncExecutor()</i></b> method initializes a new instance of ThreadPoolTaskExecutor and configures its properties, such as core pool size, maximum pool size, queue capacity, and thread name prefix.<br>
 
-executor.setCorePoolSize(1); sets the minimum number of threads in the thread pool. If the number of tasks exceeds this number, then new threads will be created to execute the tasks.
-executor.setMaxPoolSize(3); sets the maximum number of threads in the thread pool. If the number of tasks exceeds this number and the task queue is full, then an error will be thrown.
-executor.setQueueCapacity(10); sets the maximum number of tasks that can be added to the waiting queue. If this value is reached, then new tasks will be rejected.
+<b><i>executor.setCorePoolSize(1)</i></b> - sets the minimum number of threads in the thread pool.<br> 
+If the number of tasks exceeds this number, then new threads will be created to execute the tasks.<br><br>
+<b><i>executor.setMaxPoolSize(3)</i></b> - sets the maximum number of threads in the thread pool.<br> 
+If the number of tasks exceeds this number and the task queue is full, then an error will be thrown.<br><br>
+<b><i>executor.setQueueCapacity(10)</i></b> - sets the maximum number of tasks that can be added to the waiting queue.<br> 
+If this value is reached, then new tasks will be rejected.<br>
 == SwaggerConfig ==
-SwaggerConfig is a configuration class for Swagger, a tool used for documenting RESTful APIs. The Docket bean is used to configure and customize the generated documentation. The api() method defines the default configuration for Swagger documentation. The apiKey() method configures the API access key, which is added as a security scheme to the generated Swagger documentation. The securityContext() method is used to apply security settings to specific operations. The defaultAuth() method creates a SecurityReference object called "Authorization" that contains an AuthorizationScope object. In this case, the scope is "global" and the access rights are "accessEverything." This means that to execute the operation, the user must have full access to all resources.
+SwaggerConfig is a configuration class for Swagger, a tool used for documenting RESTful APIs.<br> 
+The <b><i>Docket</i></b> bean is used to configure and customize the generated documentation.<br> The <b><i>api()</i></b> method defines the default configuration for Swagger documentation.<br> The <b><i>apiKey()</i></b> method configures the API access key, which is added as a security scheme to the generated Swagger documentation.<br> The <b><i>securityContext()</i></b> method is used to apply security settings to specific operations.<br> The <b><i>defaultAuth()</i></b> method creates a <b><i>SecurityReference</i></b> object called "Authorization" that contains an AuthorizationScope object.<br> In this case, the scope is "global" and the access rights are "accessEverything." This means that to execute the operation, the user must have full access to all resources.
 
 == AuthConfig ==
-AuthConfig is responsible for configuring authentication in the application using Spring Security. UserDetailsService retrieves user data from the AccountRepository and converts it into a Spring UserDetails object. The userDetailsService() method finds the account with the given email address or throws an AccountNotFoundException. DaoAuthenticationProvider retrieves user data from UserDetailsService.
+AuthConfig is responsible for configuring authentication in the application using Spring Security.<br> 
+'''''UserDetailsService''''' retrieves user data from the '''''AccountRepository''''' and converts it into a Spring '''''UserDetails''''' object.<br> 
+The '''''userDetailsService()''''' method finds the account with the given email address or throws an '''''AccountNotFoundException'''''.<br> 
+'''''DaoAuthenticationProvider''''' retrieves user data from '''''UserDetailsService'''''.<br>
 
-The authenticationManager() method initializes a new instance of AuthenticationManager. PasswordEncoder is used to encode passwords before storing them in the database.
+The '''''authenticationManager()''''' method initializes a new instance of '''''AuthenticationManager'''''.<br> 
+'''''PasswordEncoder''''' is used to encode passwords before storing them in the database.
 
 = 🛡️ SecurityConfig =
 SecurityConfig is responsible for setting up the security configurations of the application.
 
-@EnableWebSecurity activates web security in the application.
-@Bean is a method-level annotation indicating that a given method creates a bean to be managed by the Spring container.
-The securityFilterChain() method configures the security filter chain for the application, which includes the following configurations:
+'''''@EnableWebSecurity''''' activates web security in the application.<br>
+'''''@Bean''''' is a method-level annotation indicating that a given method creates a bean to be managed by the Spring container.<br>
+The '''''securityFilterChain()''''' method configures the security filter chain for the application, which includes the following configurations:
 
-Disabling CSRF protection
-Authorizing HTTP requests with specific antMatchers for the allowed API endpoints
-Configuring stateless session management policy to avoid creating HTTP sessions
-Adding authenticationProvider and jwtAuthFilter to the filter chain before UsernamePasswordAuthenticationFilter
-== DTO Objects ==
-DTO (Data Transfer Objects) are used to transfer data between different layers of the application, typically between the service and the controller. DTOs encapsulate data, allowing the service to be decoupled from the controller and vice versa, reducing coupling in the system. DTOs help improve the security of the application by reducing the amount of data exposed. They also enhance the application's performance by reducing the amount of data transferred between layers.
+* Disabling '''''CSRF''''' protection
+* Authorizing HTTP requests with specific antMatchers for the allowed API endpoints
+* Configuring stateless session management policy to avoid creating HTTP sessions
+* Adding '''''authenticationProvider''''' and '''''jwtAuthFilter''''' to the filter chain before '''''UsernamePasswordAuthenticationFilter'''''
 
-== CustomExceptionHandler ==
-CustomExceptionHandler is a class annotated with @ControllerAdvice that handles exceptions thrown by the controllers in the application. It extends the ResponseEntityExceptionHandler class and overrides its exception handling methods, returning an appropriate HTTP response with a customized error message.
+== ⚡CustomExceptionHandler ==
+CustomExceptionHandler is a class annotated with '''''@ControllerAdvice''''' that handles exceptions thrown by the controllers in the application.<br> 
+It extends the '''''ResponseEntityExceptionHandler''''' class and overrides its exception handling methods, returning an appropriate HTTP response with a customized error message.
 
-The @ExceptionHandler annotation is used to indicate which exceptions this method will handle. The method then creates a new ErrorResponseDTO object with the HTTP status, error message, and occurrence time, and returns it with the corresponding HTTP status.
+The @ExceptionHandler annotation is used to indicate which exceptions this method will handle.<br> 
+The method then creates a new ErrorResponseDTO object with the HTTP status, error message, and occurrence time, and returns it with the corresponding HTTP status.
 
-== MapStruct ==
-MapStruct defines an interface for mapping objects. AccountLoginMapper provides two methods for mapping the AccountLoginDTO and Account objects.
+== 🔀 MapStruct ==
+MapStruct defines an interface for mapping objects.<br> 
+'''''AccountLoginMapper''''' provides two methods for mapping the '''''AccountLoginDTO''''' and Account objects.
 
-The @Mapper annotation on the interface allows MapStruct to generate an implementation of this interface at compile time, which can be used for automatic mapping between the two object types. The componentModel attribute is set to "spring" to indicate that Spring should manage the lifecycle of the generated implementation.
+The '''''@Mapper''''' annotation on the interface allows '''''MapStruct''''' to generate an implementation of this interface at compile time,<br> which can be used for automatic mapping between the two object types.<br> 
+The componentModel attribute is set to "spring" to indicate that Spring should manage the lifecycle of the generated implementation.
 
-The unmappedTargetPolicy attribute is set to ReportingPolicy.IGNORE to ignore all unmapped properties during the mapping process.
+The '''''unmappedTargetPolicy''''' attribute is set to '''''ReportingPolicy.IGNORE''''' to ignore all unmapped properties during the mapping process.
 
 = 📚 Repository Layer =
-The Repository layer is responsible for managing data persistence. It provides an interface between the application and the database, allowing developers to store, retrieve, and manage data. The Repository is an abstraction that separates the business logic from data storage. It is implemented as a set of interfaces. These interfaces usually include CRUD methods and methods for querying the database.
+The Repository layer is responsible for managing data persistence.<br> 
+It provides an interface between the application and the database, allowing developers to store, retrieve, and manage data.<br> 
+The Repository is an abstraction that separates the business logic from data storage.<br> 
+It is implemented as a set of interfaces. These interfaces usually include CRUD methods and methods for querying the database.
 
 == AccountRepository ==
-AccountRepository is an interface that extends JpaRepository, providing methods for performing CRUD operations on the Account object. AccountRepository also defines two custom methods.
+AccountRepository is an interface that extends '''''JpaRepository''''', providing methods for performing CRUD operations on the Account object.<br> AccountRepository also defines two custom methods.
 
 = 📅 ScheduledTasks =
-ScheduledTasks contains a scheduled task that runs periodically with a fixed delay of 30 seconds and deletes all expired tokens from the database. The verificationTokenRepository is injected into the class for accessing the verification token storage for expired tokens.
+ScheduledTasks contains a scheduled task that runs periodically with a fixed delay of 30 seconds and deletes all expired tokens from the database.<br> The verificationTokenRepository is injected into the class for accessing the verification token storage for expired tokens.
 
-The @Scheduled annotation is used to specify the schedule for this task. It accepts a fixedDelay parameter, which indicates the number of milliseconds between the end of the previous execution and the beginning of the next execution. In this case, the task will run every 30 seconds.
+The '''''@Scheduled''''' annotation is used to specify the schedule for this task.<br> 
+It accepts a '''''fixedDelay''''' parameter, which indicates the number of milliseconds between the end of the previous execution and the beginning of the next execution.<br> 
+In this case, the task will run every 30 seconds.
 
 = 🔐 JwtAuthenticationFilter =
-JwtAuthenticationFilter is a filter in Spring Security that checks for the presence of a JWT (JSON Web Token) in the Authorization header of an HTTP request. If a valid JWT is present, the filter sets the authentication information in the SecurityContextHolder to continue the request, allowing the user to access protected resources.
+JwtAuthenticationFilter is a filter in Spring Security that checks for the presence of a '''''JWT (JSON Web Token)''''' in the Authorization header of an HTTP request.<br> 
+If a valid JWT is present, the filter sets the authentication information in the '''''SecurityContextHolder''''' to continue the request, allowing the user to access protected resources.
 
-The filter uses JwtService to extract the username from the JWT and verify the token. Then, the user data is retrieved using UserDetailsService, and the token is created using the extracted user data. The authentication token is then set in the SecurityContextHolder so the request can proceed.
+The filter uses '''''JwtService''''' to extract the username from the JWT and verify the token.<br> 
+Then, the user data is retrieved using '''''UserDetailsService''''', and the token is created using the extracted user data.<br> 
+The authentication token is then set in the '''''SecurityContextHolder''''' so the request can proceed.
 
 The filter extends the OncePerRequestFilter class, which ensures that the filter is executed only once per request.
 
 = 🤖 FriendSeeder =
-FriendSeeder implements the CommandLineRunner interface, which is used to perform an action after the application starts.
+FriendSeeder implements the '''''CommandLineRunner''''' interface, which is used to perform an action after the application starts.
 
 The class is responsible for generating a set of 20 sample accounts to be used as fake "bot" accounts, along with randomly generated location data.
 
-The class uses the AccountRepository and LocationRepository interfaces to save the generated account and location data.
+The class uses the '''''AccountRepository''''' and '''''LocationRepository''''' interfaces to save the generated account and location data.
 
-The run() method generates random names and surnames, a random image URL, gender, and age for each of the 20 bot accounts. Then, it saves them to the database. The method creates a location object for each and finally associates each bot account with its corresponding location data and saves the updated account in the database.
+The '''''run()''''' method generates random names and surnames, a random image URL, gender, and age for each of the 20 bot accounts.<br> 
+Then, it saves them to the database.<br> 
+The method creates a location object for each and finally associates each bot account with its corresponding location data and saves the updated account in the database.
 
 = 🌐 Service Layer =
-The Service layer acts as an intermediary between the controller and the repository. It is responsible for implementing the business logic and organizing the flow of data between the controller and the repository.
+The Service layer acts as an intermediary between the controller and the repository.<br> 
+It is responsible for implementing the business logic and organizing the flow of data between the controller and the repository.
 
-The main purpose of the @Service annotation is to provide a clear separation between the business logic and the infrastructure code. The @Service annotation also allows for easy integration with other Spring components, such as controllers and repositories.
+The main purpose of the '''''@Service''''' annotation is to provide a clear separation between the business logic and the infrastructure code.<br> 
+The '''''@Service''''' annotation also allows for easy integration with other Spring components, such as controllers and repositories.
 
 == AccountServiceImpl ==
 This class defines the business logic for the Account object.
 
 AuthenticationServiceImpl has several variables, all of which are initialized through constructor dependency injection:
 
-verificationTokenService: an interface for creating, retrieving, and deleting tokens;
-authenticationManager: which performs user authentication;
-accountService: for creating, retrieving, updating, and deleting accounts;
-passwordEncoder: an interface for encoding and decoding passwords;
-jwtService: for generating, validating, and parsing JWTs;
-emailService: an interface for sending emails.
-The class provides several methods, including:
+* '''''verificationTokenService:''''' an interface for creating, retrieving, and deleting tokens;
+* '''''authenticationManager:''''' which performs user authentication;
+* '''''accountService:''''' for creating, retrieving, updating, and deleting accounts;
+* '''''passwordEncoder:''''' an interface for encoding and decoding passwords;
+* '''''jwtService:''''' for generating, validating, and parsing JWTs;
+* '''''emailService:''''' an interface for sending emails.
 
-register(): creates a new account and sends an email to confirm the email address;
-login(): authenticates a user and generates a new access token and refresh token;
-getNewPairAuthTokens(): generates a new access token and refresh token;
-recoverPassword(): generates a new password and sends an email for recovery;
+The class provides several methods, including:
+* '''''register():''''' creates a new account and sends an email to confirm the email address;
+* '''''login():''''' authenticates a user and generates a new access token and refresh token;
+* '''''getNewPairAuthTokens():''''' generates a new access token and refresh token;
+* '''''recoverPassword():''''' generates a new password and sends an email for recovery;
 == EmailServiceImpl ==
 The EmailServiceImpl class is responsible for sending emails to confirm the user's email address and for recovering the user's password.
 
-It uses JavaMailSender to send emails and provides two methods for sending the respective types of emails. They accept the recipient's email address and the token or new password. There are two methods that set the content of the email, returning an EmailDetailsDTO.
+It uses JavaMailSender to send emails and provides two methods for sending the respective types of emails.<br> 
+They accept the recipient's email address and the token or new password.<br> 
+There are two methods that set the content of the email, returning an '''''EmailDetailsDTO'''''.
 
 == EmailVerificationServiceImpl ==
 EmailVerificationServiceImpl is responsible for verifying and resending account verification emails. It has the following methods:
 
 === verifyEmail(String token) ===
-This method checks whether the email address associated with the given verification token is verified. First, it checks whether the token is valid and not expired. If the token is valid, it sets the email confirmation status of the associated account to true and links the user's friends in a separate thread. Finally, it returns a ResponseEntity with status 200 if the check was successful, or status 400 if the token is invalid or expired, or the associated account is not found.
+This method checks whether the email address associated with the given verification token is verified.<br> 
+First, it checks whether the token is valid and not expired.<br> 
+If the token is valid, it sets the email confirmation status of the associated account to true and links the user's friends in a separate thread.<br> Finally, it returns a ResponseEntity with status 200 if the check was successful, or status 400 if the token is invalid or expired, or the associated account is not found.
 
 === resendVerificationEmail(String email) ===
-This method resends the confirmation email to the specified email address. First, it checks whether the account with the given email address exists and whether it is already validated. If the account exists but is not validated, the method generates a new confirmation token, saves it in the database, and sends a confirmation email with the new token to the specified email address.
+This method resends the confirmation email to the specified email address.<br> 
+First, it checks whether the account with the given email address exists and whether it is already validated.<br> 
+If the account exists but is not validated, the method generates a new confirmation token, saves it in the database, and sends a confirmation email with the new token to the specified email address.
 
 == FriendsServiceImpl ==
-FriendsServiceImpl contains methods related to friends, such as retrieving friend information, linking real accounts with random friends, filtering and sorting friends based on location and rating, and checking whether two accounts are friends. The class has dependencies on other Services and Repositories, such as LocationService, AccountService, RatingRepository, and AccountRepository. The class also uses the FriendMapper interface for mapping accounts to FriendDTO and vice versa.
+FriendsServiceImpl contains methods related to friends, such as retrieving friend information, linking real accounts with random friends, filtering and sorting friends based on location and rating, and checking whether two accounts are friends.<br> 
+The class has dependencies on other Services and Repositories, such as LocationService, AccountService, RatingRepository, and AccountRepository.<br> 
+The class also uses the FriendMapper interface for mapping accounts to FriendDTO and vice versa.
 
 == JwtServiceImpl ==
-JwtServiceImpl provides methods for generating, validating, and extracting data from JSON web tokens (JWT). The class has methods for generating access and refresh tokens. It also has methods for extracting the username from the token, checking if the token is valid, and more. The class uses a secret key to sign the tokens, which is stored as a constant. Access tokens expire after 24 minutes, while refresh tokens expire after one week.
+JwtServiceImpl provides methods for generating, validating, and extracting data from '''''JSON web tokens (JWT)'''''.<br> 
+The class has methods for generating access and refresh tokens.<br> 
+It also has methods for extracting the username from the token, checking if the token is valid, and more.<br> 
+The class uses a secret key to sign the tokens, which is stored as a constant.<br> 
+Access tokens expire after 24 minutes, while refresh tokens expire after one week.
 
 == LocationServiceImpl ==
-LocationServiceImpl provides a method for calculating the distance between two locations, taking into account their latitude and longitude values. It calculates the distance using the Haversine formula, which accounts for the Earth's curvature.
+LocationServiceImpl provides a method for calculating the distance between two locations, taking into account their latitude and longitude values.<br> 
+It calculates the distance using the Haversine formula, which accounts for the Earth's curvature.
 
 == RatingServiceImpl ==
-RatingServiceImpl provides a method for rating a friend. The rateFriend method takes an email address and a FriendRatingDTO object as input. It checks whether the two accounts are friends using FriendsService. If the rating is not in the range of 1 to 10, a RatingRangeException is thrown. If a rating already exists for the given friend, the rating value is updated. Otherwise, a new rating object is created and saved in the RatingRepository. Finally, a ResponseDTO object is returned with a success message.
+RatingServiceImpl provides a method for rating a friend.<br> 
+The '''''rateFriend''''' method takes an email address and a '''''FriendRatingDTO''''' object as input.<br> 
+It checks whether the two accounts are friends using FriendsService.<br> 
+If the rating is not in the range of 1 to 10, a '''''RatingRangeException''''' is thrown.<br> 
+If a rating already exists for the given friend, the rating value is updated. Otherwise, a new rating object is created and saved in the RatingRepository.<br> 
+Finally, a ResponseDTO object is returned with a success message.
 
+== VerificationTokenServiceImpl ==
+VerificationTokenServiceImpl provides methods for creating, deleting expired tokens, finding a token by its string, and updating an existing token.
+
+'''createVerificationToken''': This method generates a random token string and sets an expiration date for the token. The token is then saved in the database.
+'''findByToken''': This method searches for a confirmation token by its string and returns it if found.
+'''deleteExpiredTokens''': This method deletes all tokens with an expiration date before the current time.
+'''updateToken''': This method updates an existing token in the database.
+== @ValidPassword Annotation ==
+The '''''@ValidPassword''''' annotation is used to validate the password field. The annotation itself is marked with the '''''@Constraint''''' annotation, which indicates that validation is performed by the '''''PasswordConstraintValidator class'''''.<br> 
+The '''''@Target''''' annotation is used to specify where the annotation can be applied - in this case, it can be applied to fields, types, and annotations.<br> The '''''@Retention''''' annotation specifies the duration of the annotation storage in bytecode and determines whether the annotation will be accessible during the program's runtime.<br> 
+The message field is used to display the default error if the check is unsuccessful.
+
+== PasswordConstraintValidator ==
+PasswordConstraintValidator is used to validate entered passwords when registering new users.<br> 
+The code implements the ConstraintValidator interface, which is used in conjunction with the '''''@ValidPassword''''' annotation. This validator checks whether the given password complies with certain rules, using the Passay library.
+|}
